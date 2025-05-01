@@ -22,15 +22,15 @@ string RepoPlugin::GetPath() const
 	RETURN_STRING(BNPluginGetPath(m_object));
 }
 
-string RepoPlugin::GetSubdir() const
-{
-	RETURN_STRING(BNPluginGetSubdir(m_object));
-}
+// string RepoPlugin::GetSubdir() const
+// {
+// 	RETURN_STRING(BNPluginGetSubdir(m_object));
+// }
 
-string RepoPlugin::GetDependencies() const
-{
-	RETURN_STRING(BNPluginGetDependencies(m_object));
-}
+// string RepoPlugin::GetDependencies() const
+// {
+// 	RETURN_STRING(BNPluginGetDependencies(m_object));
+// }
 
 bool RepoPlugin::IsInstalled() const
 {
@@ -47,18 +47,18 @@ PluginStatus RepoPlugin::GetPluginStatus() const
 	return BNPluginGetPluginStatus(m_object);
 }
 
-vector<string> RepoPlugin::GetApis() const
-{
-	vector<string> result;
-	size_t count = 0;
-	char** apis = BNPluginGetApis(m_object, &count);
-	result.reserve(count);
-	for (size_t i = 0; i < count; i++)
-		result.push_back(apis[i]);
+// vector<string> RepoPlugin::GetApis() const
+// {
+// 	vector<string> result;
+// 	size_t count = 0;
+// 	char** apis = BNPluginGetApis(m_object, &count);
+// 	result.reserve(count);
+// 	for (size_t i = 0; i < count; i++)
+// 		result.push_back(apis[i]);
 
-	BNFreeStringList(apis, count);
-	return result;
-}
+// 	BNFreeStringList(apis, count);
+// 	return result;
+// }
 
 string RepoPlugin::GetAuthor() const
 {
@@ -70,25 +70,20 @@ string RepoPlugin::GetDescription() const
 	RETURN_STRING(BNPluginGetDescription(m_object));
 }
 
-string RepoPlugin::GetLicenseText() const
-{
-	RETURN_STRING(BNPluginGetLicenseText(m_object));
-}
+// string RepoPlugin::GetLongdescription() const
+// {
+// 	RETURN_STRING(BNPluginGetLongdescription(m_object));
+// }
 
-string RepoPlugin::GetLongdescription() const
-{
-	RETURN_STRING(BNPluginGetLongdescription(m_object));
-}
+// BNVersionInfo RepoPlugin::GetMinimumVersionInfo() const
+// {
+// 	return BNPluginGetMinimumVersionInfo(m_object);
+// }
 
-BNVersionInfo RepoPlugin::GetMinimumVersionInfo() const
-{
-	return BNPluginGetMinimumVersionInfo(m_object);
-}
-
-BNVersionInfo RepoPlugin::GetMaximumVersionInfo() const
-{
-	return BNPluginGetMaximumVersionInfo(m_object);
-}
+// BNVersionInfo RepoPlugin::GetMaximumVersionInfo() const
+// {
+// 	return BNPluginGetMaximumVersionInfo(m_object);
+// }
 
 string RepoPlugin::GetName() const
 {
@@ -115,51 +110,27 @@ string RepoPlugin::GetProjectUrl() const
 }
 
 
-string RepoPlugin::GetPackageUrl() const
-{
-	RETURN_STRING(BNPluginGetPackageUrl(m_object));
-}
+// string RepoPlugin::GetPackageUrl() const
+// {
+// 	RETURN_STRING(BNPluginGetPackageUrl(m_object));
+// }
 
 
-string RepoPlugin::GetAuthorUrl() const
-{
-	RETURN_STRING(BNPluginGetAuthorUrl(m_object));
-}
+// string RepoPlugin::GetVersion() const
+// {
+// 	RETURN_STRING(BNPluginGetVersions(m_object));
+// }
 
 
-string RepoPlugin::GetVersion() const
-{
-	RETURN_STRING(BNPluginGetVersion(m_object));
-}
-
-
-string RepoPlugin::GetCommit() const
-{
-	RETURN_STRING(BNPluginGetCommit(m_object));
-}
-
-
-bool RepoPlugin::IsViewOnly() const
-{
-	return BNPluginGetViewOnly(m_object);
-}
+// bool RepoPlugin::IsViewOnly() const
+// {
+// 	return BNPluginGetViewOnly(m_object);
+// }
 
 
 string RepoPlugin::GetRepository() const
 {
 	RETURN_STRING(BNPluginGetRepository(m_object));
-}
-
-
-vector<string> RepoPlugin::GetInstallPlatforms() const
-{
-	vector<string> result;
-	size_t count = 0;
-	char** platforms = BNPluginGetPlatforms(m_object, &count);
-	for (size_t i = 0; i < count; i++)
-		result.push_back(platforms[i]);
-	BNFreeStringList(platforms, count);
-	return result;
 }
 
 
@@ -209,15 +180,10 @@ bool RepoPlugin::AreDependenciesBeingInstalled() const
 }
 
 
-uint64_t RepoPlugin::GetLastUpdate()
-{
-	return BNPluginGetLastUpdate(m_object);
-}
-
-string RepoPlugin::GetProjectData()
-{
-	RETURN_STRING(BNPluginGetProjectData(m_object));
-}
+// uint64_t RepoPlugin::GetLastUpdate()
+// {
+// 	return BNPluginGetLastUpdate(m_object);
+// }
 
 
 bool RepoPlugin::Uninstall()
@@ -226,16 +192,16 @@ bool RepoPlugin::Uninstall()
 }
 
 
-bool RepoPlugin::Install()
-{
-	return BNPluginInstall(m_object);
-}
+// bool RepoPlugin::Install()
+// {
+// 	return BNPluginInstall(m_object);
+// }
 
 
-bool RepoPlugin::InstallDependencies()
-{
-	return BNPluginInstallDependencies(m_object);
-}
+// bool RepoPlugin::InstallDependencies()
+// {
+// 	return BNPluginInstallDependencies(m_object);
+// }
 
 
 bool RepoPlugin::Enable(bool force)
@@ -260,6 +226,7 @@ Repository::Repository(BNRepository* r)
 {
 	m_object = r;
 }
+
 
 string Repository::GetUrl() const
 {
@@ -291,30 +258,30 @@ Ref<RepoPlugin> Repository::GetPluginByPath(const string& pluginPath)
 	return new RepoPlugin(BNRepositoryGetPluginByPath(m_object, pluginPath.c_str()));
 }
 
+
 string Repository::GetFullPath() const
 {
 	RETURN_STRING(BNRepositoryGetPluginsPath(m_object));
 }
 
-RepositoryManager::RepositoryManager(const string& enabledPluginsPath)
-{
-	m_object = BNCreateRepositoryManager(enabledPluginsPath.c_str());
-}
 
 RepositoryManager::RepositoryManager(BNRepositoryManager* mgr)
 {
 	m_object = mgr;
 }
 
+
 RepositoryManager::RepositoryManager()
 {
 	m_object = BNGetRepositoryManager();
 }
 
+
 bool RepositoryManager::CheckForUpdates()
 {
 	return BNRepositoryManagerCheckForUpdates(m_object);
 }
+
 
 vector<Ref<Repository>> RepositoryManager::GetRepositories()
 {
@@ -327,16 +294,19 @@ vector<Ref<Repository>> RepositoryManager::GetRepositories()
 	return repos;
 }
 
+
 bool RepositoryManager::AddRepository(const std::string& url,
     const std::string& repoPath)  // Relative path within the repositories directory
 {
 	return BNRepositoryManagerAddRepository(m_object, url.c_str(), repoPath.c_str());
 }
 
+
 Ref<Repository> RepositoryManager::GetRepositoryByPath(const std::string& repoPath)
 {
 	return new Repository(BNRepositoryGetRepositoryByPath(m_object, repoPath.c_str()));
 }
+
 
 Ref<Repository> RepositoryManager::GetDefaultRepository()
 {

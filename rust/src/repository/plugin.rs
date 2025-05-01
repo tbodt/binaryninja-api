@@ -22,14 +22,6 @@ impl RepositoryPlugin {
         Ref::new(Self { handle })
     }
 
-    /// String indicating the API used by the plugin
-    pub fn apis(&self) -> Array<BnString> {
-        let mut count = 0;
-        let result = unsafe { BNPluginGetApis(self.handle.as_ptr(), &mut count) };
-        assert!(!result.is_null());
-        unsafe { Array::new(result, count, ()) }
-    }
-
     /// String of the plugin author
     pub fn author(&self) -> BnString {
         let result = unsafe { BNPluginGetAuthor(self.handle.as_ptr()) };
@@ -42,32 +34,6 @@ impl RepositoryPlugin {
         let result = unsafe { BNPluginGetDescription(self.handle.as_ptr()) };
         assert!(!result.is_null());
         unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-
-    /// String complete license text for the given plugin
-    pub fn license_text(&self) -> BnString {
-        let result = unsafe { BNPluginGetLicenseText(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-
-    /// String long description of the plugin
-    pub fn long_description(&self) -> BnString {
-        let result = unsafe { BNPluginGetLongdescription(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-
-    /// Minimum version info the plugin was tested on
-    pub fn minimum_version_info(&self) -> VersionInfo {
-        let result = unsafe { BNPluginGetMinimumVersionInfo(self.handle.as_ptr()) };
-        VersionInfo::from_owned_raw(result)
-    }
-
-    /// Maximum version info the plugin will support
-    pub fn maximum_version_info(&self) -> VersionInfo {
-        let result = unsafe { BNPluginGetMaximumVersionInfo(self.handle.as_ptr()) };
-        VersionInfo::from_owned_raw(result)
     }
 
     /// String plugin name
@@ -84,32 +50,12 @@ impl RepositoryPlugin {
         unsafe { BnString::from_raw(result as *mut c_char) }
     }
 
-    /// String URL of the plugin's git repository
-    pub fn package_url(&self) -> BnString {
-        let result = unsafe { BNPluginGetPackageUrl(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-
-    /// String URL of the plugin author's url
-    pub fn author_url(&self) -> BnString {
-        let result = unsafe { BNPluginGetAuthorUrl(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-    /// String version of the plugin
-    pub fn version(&self) -> BnString {
-        let result = unsafe { BNPluginGetVersion(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-
-    /// String of the commit of this plugin git repository
-    pub fn commit(&self) -> BnString {
-        let result = unsafe { BNPluginGetCommit(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
+    // /// String version of the plugin
+    // pub fn version(&self) -> BnString {
+    //     let result = unsafe { BNPluginGetVersions(self.handle.as_ptr()) };
+    //     assert!(!result.is_null());
+    //     unsafe { BnString::from_raw(result as *mut c_char) }
+    // }
 
     /// Relative path from the base of the repository to the actual plugin
     pub fn path(&self) -> BnString {
@@ -118,19 +64,12 @@ impl RepositoryPlugin {
         unsafe { BnString::from_raw(result as *mut c_char) }
     }
 
-    /// Optional sub-directory the plugin code lives in as a relative path from the plugin root
-    pub fn subdir(&self) -> BnString {
-        let result = unsafe { BNPluginGetSubdir(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
-
-    /// Dependencies required for installing this plugin
-    pub fn dependencies(&self) -> BnString {
-        let result = unsafe { BNPluginGetDependencies(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result as *mut c_char) }
-    }
+    // /// Optional sub-directory the plugin code lives in as a relative path from the plugin root
+    // pub fn subdir(&self) -> BnString {
+    //     let result = unsafe { BNPluginGetSubdir(self.handle.as_ptr()) };
+    //     assert!(!result.is_null());
+    //     unsafe { BnString::from_raw(result as *mut c_char) }
+    // }
 
     /// true if the plugin is installed, false otherwise
     pub fn is_installed(&self) -> bool {
@@ -164,15 +103,6 @@ impl RepositoryPlugin {
         unsafe { BNPluginDisable(self.handle.as_ptr()) }
     }
 
-    /// Attempt to install the given plugin
-    pub fn install(&self) -> bool {
-        unsafe { BNPluginInstall(self.handle.as_ptr()) }
-    }
-
-    pub fn install_dependencies(&self) -> bool {
-        unsafe { BNPluginInstallDependencies(self.handle.as_ptr()) }
-    }
-
     /// Attempt to uninstall the given plugin
     pub fn uninstall(&self) -> bool {
         unsafe { BNPluginUninstall(self.handle.as_ptr()) }
@@ -182,13 +112,6 @@ impl RepositoryPlugin {
         unsafe { BNPluginUpdate(self.handle.as_ptr()) }
     }
 
-    /// List of platforms this plugin can execute on
-    pub fn platforms(&self) -> Array<BnString> {
-        let mut count = 0;
-        let result = unsafe { BNPluginGetPlatforms(self.handle.as_ptr(), &mut count) };
-        assert!(!result.is_null());
-        unsafe { Array::new(result, count, ()) }
-    }
 
     pub fn repository(&self) -> BnString {
         let result = unsafe { BNPluginGetRepository(self.handle.as_ptr()) };
@@ -236,30 +159,21 @@ impl RepositoryPlugin {
         unsafe { BNPluginAreDependenciesBeingInstalled(self.handle.as_ptr()) }
     }
 
-    /// Gets a json object of the project data field
-    pub fn project_data(&self) -> BnString {
-        let result = unsafe { BNPluginGetProjectData(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { BnString::from_raw(result) }
-    }
 
-    /// Returns a datetime object representing the plugins last update
-    pub fn last_update(&self) -> SystemTime {
-        let result = unsafe { BNPluginGetLastUpdate(self.handle.as_ptr()) };
-        UNIX_EPOCH + Duration::from_secs(result)
-    }
+    // /// Returns a datetime object representing the plugins last update
+    // pub fn last_update(&self) -> SystemTime {
+    //     let result = unsafe { BNPluginGetLastUpdate(self.handle.as_ptr()) };
+    //     UNIX_EPOCH + Duration::from_secs(result)
+    // }
 }
 
 impl Debug for RepositoryPlugin {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("RepositoryPlugin")
             .field("name", &self.name())
-            .field("version", &self.version())
             .field("author", &self.author())
             .field("description", &self.description())
-            .field("minimum_version_info", &self.minimum_version_info())
-            .field("maximum_version_info", &self.maximum_version_info())
-            .field("last_update", &self.last_update())
+            // .field("last_update", &self.last_update())
             .field("status", &self.status())
             .finish()
     }

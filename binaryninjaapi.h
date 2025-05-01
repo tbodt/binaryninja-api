@@ -16799,25 +16799,21 @@ namespace BinaryNinja {
 		std::vector<std::string> GetInstallPlatforms() const;
 		std::string GetPath() const;
 		std::string GetSubdir() const;
-		std::string GetDependencies() const;
-		std::string GetPluginDirectory() const;
+		// std::string GetDependencies() const; // Change to GetMostRecentVersion()->GetDependencies()
+		// std::string GetPluginDirectory() const;  // Change to GetMostRecentVersion()->GetPluginDirectory()
 		std::string GetAuthor() const;
 		std::string GetDescription() const;
-		std::string GetLicenseText() const;
-		std::string GetLongdescription() const;
+		// std::string GetLongdescription() const;  // Change to GetMostRecentVersion()->GetLongDescription()
 		std::string GetName() const;
 		std::vector<PluginType> GetPluginTypes() const;
-		std::string GetPackageUrl() const;
+		// std::string GetPackageUrl() const;  // Change to GetMostRecentVersion()->GetPackageUrl()
 		std::string GetProjectUrl() const;
-		std::string GetAuthorUrl() const;
-		std::string GetVersion() const;
-		std::string GetCommit() const;
+		// std::string GetVersion() const; // Meed to change to GetVersions generator object sorta thing
 		std::string GetRepository() const;
-		std::string GetProjectData();
-		BNVersionInfo GetMinimumVersionInfo() const;
-		BNVersionInfo GetMaximumVersionInfo() const;
-		uint64_t GetLastUpdate();
-		bool IsViewOnly() const;
+		// BNVersionInfo GetMinimumVersionInfo() const; // Change to GetMostRecentVersion()->GetMinimumVersionInfo()
+		// BNVersionInfo GetMaximumVersionInfo() const; // Change to GetMostRecentVersion()->GetMaximumVersionInfo()
+		// uint64_t GetLastUpdate(); // Change to GetMostRecentVersion()->GetLastUpdate()
+		// bool IsViewOnly() const;  // idk what I want to do about this I need to talk to josh about it again
 		bool IsBeingDeleted() const;
 		bool IsBeingUpdated() const;
 		bool IsInstalled() const;
@@ -16830,8 +16826,8 @@ namespace BinaryNinja {
 		bool AreDependenciesBeingInstalled() const;
 
 		bool Uninstall();
-		bool Install();
-		bool InstallDependencies();
+		// bool Install();
+		// bool InstallDependencies();
 		// `force` ignores optional checks for platform/api compliance
 		bool Enable(bool force);
 		bool Disable();
@@ -16862,7 +16858,7 @@ namespace BinaryNinja {
 	    public CoreRefCountObject<BNRepositoryManager, BNNewRepositoryManagerReference, BNFreeRepositoryManager>
 	{
 	  public:
-		RepositoryManager(const std::string& enabledPluginsPath);
+		// RepositoryManager();
 		RepositoryManager(BNRepositoryManager* repoManager);
 		RepositoryManager();
 		bool CheckForUpdates();

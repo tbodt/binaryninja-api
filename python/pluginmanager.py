@@ -51,44 +51,21 @@ class RepoPlugin:
 		assert result is not None, "core.BNPluginGetPath returned None"
 		return result
 
-	@property
-	def subdir(self) -> str:
-		"""Optional sub-directory the plugin code lives in as a relative path from the plugin root"""
-		result = core.BNPluginGetSubdir(self.handle)
-		assert result is not None, "core.BNPluginGetSubdir returned None"
-		return result
-
-	@property
-	def dependencies(self) -> str:
-		"""Dependencies required for installing this plugin"""
-		result = core.BNPluginGetDependencies(self.handle)
-		assert result is not None, "core.BNPluginGetDependencies returned None"
-		return result
+	# @property
+	# def subdir(self) -> str:
+	# 	"""Optional sub-directory the plugin code lives in as a relative path from the plugin root"""
+	# 	result = core.BNPluginGetSubdir(self.handle)
+	# 	assert result is not None, "core.BNPluginGetSubdir returned None"
+	# 	return result
 
 	@property
 	def installed(self) -> bool:
 		"""Boolean True if the plugin is installed, False otherwise"""
 		return core.BNPluginIsInstalled(self.handle)
 
-	def install(self) -> bool:
-		"""Attempt to install the given plugin"""
-		self.install_dependencies()
-		return core.BNPluginInstall(self.handle)
-
 	def uninstall(self) -> bool:
 		"""Attempt to uninstall the given plugin"""
 		return core.BNPluginUninstall(self.handle)
-
-	@installed.setter
-	def installed(self, state: bool):
-		if state:
-			self.install_dependencies()
-			core.BNPluginInstall(self.handle)
-		else:
-			core.BNPluginUninstall(self.handle)
-
-	def install_dependencies(self) -> bool:
-		return core.BNPluginInstallDependencies(self.handle)
 
 	@property
 	def enabled(self) -> bool:
@@ -112,58 +89,9 @@ class RepoPlugin:
 		return core.BNPluginEnable(self.handle, force)
 
 	@property
-	def api(self) -> List[str]:
-		"""String indicating the API used by the plugin"""
-		result: List[str] = []
-		count = ctypes.c_ulonglong(0)
-		platforms = core.BNPluginGetApis(self.handle, count)
-		assert platforms is not None, "core.BNPluginGetApis returned None"
-		try:
-			for i in range(count.value):
-				result.append(platforms[i].decode("utf-8"))
-			return result
-		finally:
-			core.BNFreePluginPlatforms(platforms, count.value)
-
-	@property
 	def description(self) -> Optional[str]:
 		"""String short description of the plugin"""
 		return core.BNPluginGetDescription(self.handle)
-
-	@property
-	def license_text(self) -> Optional[str]:
-		"""String complete license text for the given plugin"""
-		return core.BNPluginGetLicenseText(self.handle)
-
-	@property
-	def long_description(self) -> Optional[str]:
-		"""String long description of the plugin"""
-		return core.BNPluginGetLongdescription(self.handle)
-
-	@deprecation.deprecated(deprecated_in="4.0.5366", details='Use :py:func:`minimum_version_info` instead.')
-	@property
-	def minimum_version(self) -> int:
-		"""Minimum version the plugin was tested on"""
-		return self.minimum_version_info.build
-
-	@property
-	def minimum_version_info(self) -> 'binaryninja.CoreVersionInfo':
-		"""Minimum version info the plugin was tested on"""
-		core_version_info = core.BNPluginGetMinimumVersionInfo(self.handle)
-		return binaryninja.CoreVersionInfo(core_version_info.major, core_version_info.minor, core_version_info.build)
-
-	@property
-	def maximum_version_info(self) -> 'binaryninja.CoreVersionInfo':
-		"""Maximum version info the plugin will support"""
-		core_version_info = core.BNPluginGetMaximumVersionInfo(self.handle)
-		return binaryninja.CoreVersionInfo(core_version_info.major, core_version_info.minor, core_version_info.build)
-
-	@property
-	def name(self) -> str:
-		"""String name of the plugin"""
-		result = core.BNPluginGetName(self.handle)
-		assert result is not None, "core.BNPluginGetName returned None"
-		return result
 
 	@property
 	def plugin_types(self) -> List[PluginType]:
@@ -185,38 +113,14 @@ class RepoPlugin:
 		return core.BNPluginGetProjectUrl(self.handle)
 
 	@property
-	def package_url(self) -> Optional[str]:
-		"""String URL of the plugin's zip file"""
-		return core.BNPluginGetPackageUrl(self.handle)
-
-	@property
-	def author_url(self) -> Optional[str]:
-		"""String URL of the plugin author's url"""
-		return core.BNPluginGetAuthorUrl(self.handle)
-
-	@property
 	def author(self) -> Optional[str]:
 		"""String of the plugin author"""
 		return core.BNPluginGetAuthor(self.handle)
 
-	@property
-	def version(self) -> Optional[str]:
-		"""String version of the plugin"""
-		return core.BNPluginGetVersion(self.handle)
-
-	@property
-	def install_platforms(self) -> List[str]:
-		"""List of platforms this plugin can execute on"""
-		result = []
-		count = ctypes.c_ulonglong(0)
-		platforms = core.BNPluginGetPlatforms(self.handle, count)
-		assert platforms is not None, "core.BNPluginGetPlatforms returned None"
-		try:
-			for i in range(count.value):
-				result.append(platforms[i].decode("utf-8"))
-			return result
-		finally:
-			core.BNFreePluginPlatforms(platforms, count.value)
+	# @property
+	# def versions(self) -> Optional[str]:
+	# 	"""String version of the plugin"""
+	# 	return core.BNPluginGetVersions(self.handle)
 
 	@property
 	def being_deleted(self) -> bool:
@@ -258,17 +162,10 @@ class RepoPlugin:
 		"""Boolean status indicating that the plugin's dependencies are currently being installed"""
 		return core.BNPluginAreDependenciesBeingInstalled(self.handle)
 
-	@property
-	def project_data(self) -> Dict:
-		"""Gets a json object of the project data field"""
-		data = core.BNPluginGetProjectData(self.handle)
-		assert data is not None, "core.BNPluginGetProjectData returned None"
-		return json.loads(data)
-
-	@property
-	def last_update(self) -> date:
-		"""Returns a datetime object representing the plugins last update"""
-		return datetime.fromtimestamp(core.BNPluginGetLastUpdate(self.handle))
+	# @property
+	# def last_update(self) -> date:
+	# 	"""Returns a datetime object representing the plugins last update"""
+	# 	return datetime.fromtimestamp(core.BNPluginGetLastUpdate(self.handle))
 
 
 class Repository:

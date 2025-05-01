@@ -2,7 +2,7 @@ use crate::rc::{Array, Ref, RefCountable};
 use crate::repository::Repository;
 use crate::string::BnStrCompatible;
 use binaryninjacore_sys::{
-    BNCreateRepositoryManager, BNFreeRepositoryManager, BNGetRepositoryManager,
+    BNFreeRepositoryManager, BNGetRepositoryManager,
     BNNewRepositoryManagerReference, BNRepositoryGetRepositoryByPath, BNRepositoryManager,
     BNRepositoryManagerAddRepository, BNRepositoryManagerCheckForUpdates,
     BNRepositoryManagerGetDefaultRepository, BNRepositoryManagerGetRepositories,
@@ -27,13 +27,6 @@ impl RepositoryManager {
 
     pub(crate) unsafe fn ref_from_raw(handle: NonNull<BNRepositoryManager>) -> Ref<Self> {
         Ref::new(Self { handle })
-    }
-
-    pub fn new<S: BnStrCompatible>(plugins_path: S) -> Ref<Self> {
-        let plugins_path = plugins_path.into_bytes_with_nul();
-        let result =
-            unsafe { BNCreateRepositoryManager(plugins_path.as_ref().as_ptr() as *const c_char) };
-        unsafe { Self::ref_from_raw(NonNull::new(result).unwrap()) }
     }
 
     /// Check for updates for all managed [`Repository`] objects
