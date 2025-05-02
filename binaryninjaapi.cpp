@@ -61,9 +61,9 @@ void BinaryNinja::InitUserPlugins()
 }
 
 
-void BinaryNinja::InitRepoPlugins()
+void BinaryNinja::InitExtensions()
 {
-	BNInitRepoPlugins();
+	BNInitExtensions();
 }
 
 
@@ -98,17 +98,6 @@ string BinaryNinja::GetUserDirectory(void)
 string BinaryNinja::GetSettingsFileName()
 {
 	char* dir = BNGetSettingsFileName();
-	if (!dir)
-		return string();
-	string result(dir);
-	BNFreeString(dir);
-	return result;
-}
-
-
-string BinaryNinja::GetRepositoriesDirectory()
-{
-	char* dir = BNGetRepositoriesDirectory();
 	if (!dir)
 		return string();
 	string result(dir);

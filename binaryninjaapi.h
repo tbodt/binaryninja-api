@@ -1173,7 +1173,7 @@ namespace BinaryNinja {
 		\deprecated Use `InitPlugins()`
 	*/
 	void InitUserPlugins();  // Deprecated, use InitPlugins
-	void InitRepoPlugins();
+	void InitExtensions();
 
 	std::string GetBundledPluginDirectory();
 	void SetBundledPluginDirectory(const std::string& path);
@@ -16788,32 +16788,41 @@ namespace BinaryNinja {
 	typedef BNPluginType PluginType;
 
 	/*!
-		\ingroup pluginmanager
+	* \ingroup extensionmanager
 	*/
-	class RepoPlugin : public CoreRefCountObject<BNRepoPlugin, BNNewPluginReference, BNFreePlugin>
+	class ExtensionVersion : public CoreRefCountObject<BNExtensionVersion, BNNewExtensionVersionReference, BNFreeExtensionVersion>
 	{
-	  public:
-		RepoPlugin(BNRepoPlugin* plugin);
+	public:
+		ExtensionVersion(BNExtensionVersion* version);
+		std::string GetVersionString() const;
+		std::string GetLongDescription() const;
+		std::string GetChangelog() const;
+		BNVersionInfo GetMinimumVersionInfo() const;
+		BNVersionInfo GetMaximumVersionInfo() const;
+		std::string GetDependencies() const;
+		std::string GetDownloadUrl(bool useShortUrl = true) const;
+		bool InstallDependencies() const;
+	};
+
+	/*!
+	* \ingroup extensionmanager
+	*/
+	class Extension : public CoreRefCountObject<BNExtension, BNNewExtensionReference, BNFreeExtension>
+	{
+	public:
+		Extension(BNExtension* extension);
 		PluginStatus GetPluginStatus() const;
-		std::vector<std::string> GetApis() const;
-		std::vector<std::string> GetInstallPlatforms() const;
 		std::string GetPath() const;
-		std::string GetSubdir() const;
-		// std::string GetDependencies() const; // Change to GetMostRecentVersion()->GetDependencies()
-		// std::string GetPluginDirectory() const;  // Change to GetMostRecentVersion()->GetPluginDirectory()
 		std::string GetAuthor() const;
 		std::string GetDescription() const;
-		// std::string GetLongdescription() const;  // Change to GetMostRecentVersion()->GetLongDescription()
 		std::string GetName() const;
 		std::vector<PluginType> GetPluginTypes() const;
-		// std::string GetPackageUrl() const;  // Change to GetMostRecentVersion()->GetPackageUrl()
 		std::string GetProjectUrl() const;
-		// std::string GetVersion() const; // Meed to change to GetVersions generator object sorta thing
-		std::string GetRepository() const;
-		// BNVersionInfo GetMinimumVersionInfo() const; // Change to GetMostRecentVersion()->GetMinimumVersionInfo()
-		// BNVersionInfo GetMaximumVersionInfo() const; // Change to GetMostRecentVersion()->GetMaximumVersionInfo()
-		// uint64_t GetLastUpdate(); // Change to GetMostRecentVersion()->GetLastUpdate()
-		// bool IsViewOnly() const;  // idk what I want to do about this I need to talk to josh about it again
+		std::string GetChannelName() const;
+		std::vector<Ref<ExtensionVersion>> GetVersions() const;
+		Ref<ExtensionVersion> GetCurrentVersion() const;
+		Ref<ExtensionVersion> GetLatestVersion() const;
+		std::vector<std::string> GetInstallPlatforms() const;
 		bool IsBeingDeleted() const;
 		bool IsBeingUpdated() const;
 		bool IsInstalled() const;
@@ -16824,49 +16833,49 @@ namespace BinaryNinja {
 		bool IsDeletePending() const;
 		bool IsUpdateAvailable() const;
 		bool AreDependenciesBeingInstalled() const;
-
 		bool Uninstall();
-		// bool Install();
-		// bool InstallDependencies();
-		// `force` ignores optional checks for platform/api compliance
-		bool Enable(bool force);
+		bool Install(Ref<ExtensionVersion> version = nullptr);
+		bool InstallDependencies();
+		bool Enable();
 		bool Disable();
-		bool Update();
+		bool Update(Ref<ExtensionVersion> version = nullptr);
 	};
 
 	/*!
-		\ingroup pluginmanager
+	* \ingroup extensionmanager
 	*/
-	class Repository : public CoreRefCountObject<BNRepository, BNNewRepositoryReference, BNFreeRepository>
+	class ExtensionChannel : public CoreRefCountObject<BNExtensionChannel, BNNewChannelReference, BNFreeChannel>
 	{
-	  public:
-		Repository(BNRepository* repository);
+	public:
+		ExtensionChannel(BNExtensionChannel* channel);
 		std::string GetUrl() const;
-		std::string GetRepoPath() const;
-		std::string GetLocalReference() const;
-		std::string GetRemoteReference() const;
-		std::vector<Ref<RepoPlugin>> GetPlugins() const;
-		std::string GetPluginDirectory() const;
-		Ref<RepoPlugin> GetPluginByPath(const std::string& pluginPath);
+		std::string GetName() const;
+		bool IsUserChannel() const;
+		std::vector<Ref<Extension>> GetExtensions() const;
+		Ref<Extension> GetExtensionByPath(const std::string& extensionPath);
 		std::string GetFullPath() const;
+		std::string GetExtensionTypePath(PluginType type) const;
 	};
 
 	/*!
-		\ingroup pluginmanager
+	* \ingroup extensionmanager
 	*/
-	class RepositoryManager :
-	    public CoreRefCountObject<BNRepositoryManager, BNNewRepositoryManagerReference, BNFreeRepositoryManager>
+	class ExtensionManager :
+			public CoreRefCountObject<BNExtensionManager, BNNewExtensionManagerReference, BNFreeExtensionManager>
 	{
-	  public:
-		// RepositoryManager();
-		RepositoryManager(BNRepositoryManager* repoManager);
-		RepositoryManager();
+	public:
+		ExtensionManager(BNExtensionManager* manager);
+		ExtensionManager();
+		static ExtensionManager& Instance();
 		bool CheckForUpdates();
-		std::vector<Ref<Repository>> GetRepositories();
-		Ref<Repository> GetRepositoryByPath(const std::string& repoName);
-		bool AddRepository(const std::string& url,  // URL to raw plugins.json file
-		    const std::string& repoPath);           // Relative path within the repositories directory
-		Ref<Repository> GetDefaultRepository();
+		bool FetchChannelsAsync();
+		std::vector<Ref<ExtensionChannel>> GetChannels();
+		Ref<ExtensionChannel> GetChannelByName(const std::string& name);
+		bool AddChannel(const std::string& url,
+										const std::string& name,
+										bool isUserChannel = false);
+		Ref<ExtensionChannel> GetDefaultChannel();
+		std::string GetUserExtensionsDirectory() const;
 	};
 
 	/*! \c Settings provides a way to define and access settings in a hierarchical fashion. The value of a setting can

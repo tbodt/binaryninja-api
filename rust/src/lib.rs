@@ -70,7 +70,7 @@ pub mod rc;
 pub mod references;
 pub mod relocation;
 pub mod render_layer;
-pub mod repository;
+// pub mod channel;
 pub mod secrets_provider;
 pub mod section;
 pub mod segment;
@@ -305,14 +305,6 @@ pub fn user_directory() -> PathBuf {
 
 pub fn user_plugin_directory() -> Result<PathBuf, ()> {
     let s: *mut c_char = unsafe { BNGetUserPluginDirectory() };
-    if s.is_null() {
-        return Err(());
-    }
-    Ok(PathBuf::from(unsafe { BnString::from_raw(s) }.to_string()))
-}
-
-pub fn repositories_directory() -> Result<PathBuf, ()> {
-    let s: *mut c_char = unsafe { BNGetRepositoriesDirectory() };
     if s.is_null() {
         return Err(());
     }

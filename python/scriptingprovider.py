@@ -49,7 +49,7 @@ from . import binaryview
 from . import basicblock
 from . import function
 from . import log
-from .pluginmanager import RepositoryManager
+# from .extensionmanager import ExtensionManager
 from .enums import ScriptingProviderExecuteResult, ScriptingProviderInputReadyState
 from .settings import Settings
 from .enums import SettingsScope
