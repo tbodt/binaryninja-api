@@ -1165,15 +1165,6 @@ namespace BinaryNinja {
 	void DisablePlugins();
 	bool IsPluginsEnabled();
 	bool InitPlugins(bool allowUserPlugins = true);
-	/*!
-		\deprecated Use `InitPlugins()`
-	*/
-	void InitCorePlugins();  // Deprecated, use InitPlugins
-	/*!
-		\deprecated Use `InitPlugins()`
-	*/
-	void InitUserPlugins();  // Deprecated, use InitPlugins
-	void InitExtensions();
 
 	std::string GetBundledPluginDirectory();
 	void SetBundledPluginDirectory(const std::string& path);
@@ -16783,26 +16774,24 @@ namespace BinaryNinja {
 		virtual bool RunProgressDialog(const std::string& title, bool canCancel, std::function<void(std::function<bool(size_t, size_t)> progress)> task) = 0;
 	};
 
-	typedef BNPluginOrigin PluginOrigin;
 	typedef BNPluginStatus PluginStatus;
-	typedef BNPluginType PluginType;
 
-	/*!
-	* \ingroup extensionmanager
-	*/
-	class ExtensionVersion : public CoreRefCountObject<BNExtensionVersion, BNNewExtensionVersionReference, BNFreeExtensionVersion>
-	{
-	public:
-		ExtensionVersion(BNExtensionVersion* version);
-		std::string GetVersionString() const;
-		std::string GetLongDescription() const;
-		std::string GetChangelog() const;
-		BNVersionInfo GetMinimumVersionInfo() const;
-		BNVersionInfo GetMaximumVersionInfo() const;
-		std::string GetDependencies() const;
-		std::string GetDownloadUrl(bool useShortUrl = true) const;
-		bool InstallDependencies() const;
-	};
+	// /*!
+	// * \ingroup extensionmanager
+	// */
+	// class ExtensionVersion : public CoreRefCountObject<BNExtensionVersion, BNNewExtensionVersionReference, BNFreeExtensionVersion>
+	// {
+	// public:
+	// 				ExtensionVersion(BNExtensionVersion* version);
+	// 				std::string GetVersionString() const;
+	// 				std::string GetLongDescription() const;
+	// 				std::string GetChangelog() const;
+	// 				BNVersionInfo GetMinimumVersionInfo() const;
+	// 				BNVersionInfo GetMaximumVersionInfo() const;
+	// 				std::string GetDependencies() const;
+	// 				std::string GetDownloadUrl(bool contributeToInstallCounts = true) const;
+	// 				bool InstallDependencies() const;
+	// };
 
 	/*!
 	* \ingroup extensionmanager
@@ -16811,34 +16800,38 @@ namespace BinaryNinja {
 	{
 	public:
 		Extension(BNExtension* extension);
-		PluginStatus GetPluginStatus() const;
 		std::string GetPath() const;
+		// PluginStatus GetPluginStatus() const;
+
+		bool IsInstalled() const;
+		bool IsEnabled() const;
+
 		std::string GetAuthor() const;
 		std::string GetDescription() const;
 		std::string GetName() const;
-		std::vector<PluginType> GetPluginTypes() const;
+		std::string GetPluginType() const;
 		std::string GetProjectUrl() const;
+
 		std::string GetChannelName() const;
-		std::vector<Ref<ExtensionVersion>> GetVersions() const;
-		Ref<ExtensionVersion> GetCurrentVersion() const;
-		Ref<ExtensionVersion> GetLatestVersion() const;
-		std::vector<std::string> GetInstallPlatforms() const;
-		bool IsBeingDeleted() const;
-		bool IsBeingUpdated() const;
-		bool IsInstalled() const;
-		bool IsEnabled() const;
+		// std::vector<Ref<ExtensionVersion>> GetVersions() const;
+		// Ref<ExtensionVersion> GetCurrentVersion() const;
+		// Ref<ExtensionVersion> GetLatestVersion() const;
+		// bool IsBeingDeleted() const;
+		// bool IsBeingUpdated() const;
+		// bool IsInstalled() const;
+		// bool IsEnabled() const;
 		bool IsRunning() const;
-		bool IsUpdatePending() const;
-		bool IsDisablePending() const;
-		bool IsDeletePending() const;
-		bool IsUpdateAvailable() const;
-		bool AreDependenciesBeingInstalled() const;
-		bool Uninstall();
-		bool Install(Ref<ExtensionVersion> version = nullptr);
-		bool InstallDependencies();
+		// bool IsUpdatePending() const;
+		// bool IsDisablePending() const;
+		// bool IsDeletePending() const;
+		// bool IsUpdateAvailable() const;
+		// bool AreDependenciesBeingInstalled() const;
+		// bool Uninstall();
+		// bool Install(Ref<ExtensionVersion> version = nullptr);
+		// bool InstallDependencies();
 		bool Enable();
+		// bool Update(Ref<ExtensionVersion> version = nullptr);
 		bool Disable();
-		bool Update(Ref<ExtensionVersion> version = nullptr);
 	};
 
 	/*!
@@ -16848,34 +16841,28 @@ namespace BinaryNinja {
 	{
 	public:
 		ExtensionChannel(BNExtensionChannel* channel);
-		std::string GetUrl() const;
+		// std::string GetUrl() const;
 		std::string GetName() const;
-		bool IsUserChannel() const;
 		std::vector<Ref<Extension>> GetExtensions() const;
-		Ref<Extension> GetExtensionByPath(const std::string& extensionPath);
-		std::string GetFullPath() const;
-		std::string GetExtensionTypePath(PluginType type) const;
+		// Ref<Extension> GetExtensionByPath(const std::string& pluginPath);
+		// std::string GetFullPath() const;
 	};
 
 	/*!
 	* \ingroup extensionmanager
 	*/
-	class ExtensionManager :
-			public CoreRefCountObject<BNExtensionManager, BNNewExtensionManagerReference, BNFreeExtensionManager>
+	class ExtensionManager
 	{
+		BNExtensionManager* m_object;
 	public:
 		ExtensionManager(BNExtensionManager* manager);
 		ExtensionManager();
-		static ExtensionManager& Instance();
-		bool CheckForUpdates();
-		bool FetchChannelsAsync();
+		// bool CheckForUpdates();
+		// bool FetchChannelsAsync();
 		std::vector<Ref<ExtensionChannel>> GetChannels();
-		Ref<ExtensionChannel> GetChannelByName(const std::string& name);
-		bool AddChannel(const std::string& url,
-										const std::string& name,
-										bool isUserChannel = false);
-		Ref<ExtensionChannel> GetDefaultChannel();
-		std::string GetUserExtensionsDirectory() const;
+		// Ref<ExtensionChannel> GetChannelByName(const std::string& name);
+		// bool AddChannel(const std::string& url, const std::string& name);
+		// std::string GetUserExtensionsDirectory() const;
 	};
 
 	/*! \c Settings provides a way to define and access settings in a hierarchical fashion. The value of a setting can

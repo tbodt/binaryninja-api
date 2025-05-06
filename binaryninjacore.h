@@ -256,7 +256,7 @@ extern "C"
 	typedef struct BNExtensionManager BNExtensionManager;
 	typedef struct BNExtensionChannel BNExtensionChannel;
 	typedef struct BNExtension BNExtension;
-	typedef struct BNExtensionVersion BNExtensionVersion;
+	// typedef struct BNExtensionVersion BNExtensionVersion;
 	typedef struct BNComponent BNComponent;
 	typedef struct BNSettings BNSettings;
 	typedef struct BNMetadata BNMetadata;
@@ -1099,13 +1099,6 @@ extern "C"
 		                                       // LookupTableValue results
 	} BNDataFlowQueryOption;
 
-	typedef enum BNPluginOrigin
-	{
-		OfficialPluginOrigin,
-		CommunityPluginOrigin,
-		OtherPluginOrigin
-	} BNPluginOrigin;
-
 	typedef enum BNPluginStatus
 	{
 		NotInstalledPluginStatus = 0x00000000,
@@ -1120,16 +1113,6 @@ extern "C"
 		BeingDeletedPluginStatus = 0x00000800,
 		DependenciesBeingInstalledStatus = 0x00001000
 	} BNPluginStatus;
-
-	typedef enum BNPluginType
-	{
-		CorePluginType,
-		UiPluginType,
-		ArchitecturePluginType,
-		BinaryViewPluginType,
-		HelperPluginType,
-		SyncPluginType
-	} BNPluginType;
 
 	typedef struct BNLookupTableEntry
 	{
@@ -3682,12 +3665,9 @@ extern "C"
 
 	// Plugin initialization
 	BINARYNINJACOREAPI bool BNInitPlugins(bool allowUserPlugins);
-	BINARYNINJACOREAPI bool BNInitCorePlugins(void);  // Deprecated, use BNInitPlugins
 	BINARYNINJACOREAPI void BNDisablePlugins(void);
 	BINARYNINJACOREAPI bool BNIsPluginsEnabled(void);
-	BINARYNINJACOREAPI void BNInitUserPlugins(void);  // Deprecated, use BNInitPlugins
-	BINARYNINJACOREAPI void BNInitExtensions(void);
-	BINARYNINJACOREAPI void BNLoadPluginsInDirectory(const char*);
+	// BINARYNINJACOREAPI void BNLoadPluginsInDirectory(const char*);
 
 	BINARYNINJACOREAPI char* BNGetInstallDirectory(void);
 	BINARYNINJACOREAPI char* BNGetBundledPluginDirectory(void);
@@ -7215,16 +7195,16 @@ extern "C"
 	    BNType** outType, BNQualifiedName* outVarName, BNBinaryView* view, bool simplify);
 
 	// Extension Version APIs
-	BINARYNINJACOREAPI const char* BNExtensionVersionGetVersionString(BNExtensionVersion* v);
-	BINARYNINJACOREAPI const char* BNExtensionVersionGetLongDescription(BNExtensionVersion* v);
-	BINARYNINJACOREAPI const char* BNExtensionVersionGetChangelog(BNExtensionVersion* v);
-	BINARYNINJACOREAPI BNVersionInfo BNExtensionVersionGetMinimumVersionInfo(BNExtensionVersion* v);
-	BINARYNINJACOREAPI BNVersionInfo BNExtensionVersionGetMaximumVersionInfo(BNExtensionVersion* v);
-	BINARYNINJACOREAPI const char* BNExtensionVersionGetDependencies(BNExtensionVersion* v);
-	BINARYNINJACOREAPI const char* BNExtensionVersionGetDownloadUrl(BNExtensionVersion* v, bool useShortUrl);
-	BINARYNINJACOREAPI bool BNExtensionVersionInstallDependencies(BNExtensionVersion* v);
-	BINARYNINJACOREAPI BNExtensionVersion* BNNewExtensionVersionReference(BNExtensionVersion* v);
-	BINARYNINJACOREAPI void BNFreeExtensionVersion(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI const char* BNExtensionVersionGetVersionString(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI const char* BNExtensionVersionGetLongDescription(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI const char* BNExtensionVersionGetChangelog(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI BNVersionInfo BNExtensionVersionGetMinimumVersionInfo(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI BNVersionInfo BNExtensionVersionGetMaximumVersionInfo(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI const char* BNExtensionVersionGetDependencies(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI const char* BNExtensionVersionGetDownloadUrl(BNExtensionVersion* v, bool contributeToInstallCounts);
+	// BINARYNINJACOREAPI bool BNExtensionVersionInstallDependencies(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI BNExtensionVersion* BNNewExtensionVersionReference(BNExtensionVersion* v);
+	// BINARYNINJACOREAPI void BNFreeExtensionVersion(BNExtensionVersion* v);
 
 	// Extension APIs (formerly Plugin APIs)
 	BINARYNINJACOREAPI const char* BNExtensionGetAuthor(BNExtension* p);
@@ -7233,56 +7213,54 @@ extern "C"
 	BINARYNINJACOREAPI const char* BNExtensionGetProjectUrl(BNExtension* p);
 	BINARYNINJACOREAPI BNVersionInfo BNParseVersionString(const char* v);
 	BINARYNINJACOREAPI bool BNVersionLessThan(const BNVersionInfo smaller, const BNVersionInfo larger);
-	BINARYNINJACOREAPI BNPluginType* BNExtensionGetPluginTypes(BNExtension* p, size_t* count);
-	BINARYNINJACOREAPI void BNFreePluginTypes(BNPluginType* r);
-	BINARYNINJACOREAPI BNExtensionVersion** BNExtensionGetVersions(BNExtension* p, size_t* count);
-	BINARYNINJACOREAPI void BNFreeExtensionVersionList(BNExtensionVersion** v);
-	BINARYNINJACOREAPI BNExtensionVersion* BNExtensionGetCurrentVersion(BNExtension* p);
-	BINARYNINJACOREAPI BNExtensionVersion* BNExtensionGetLatestVersion(BNExtension* p);
+	// BINARYNINJACOREAPI BNExtensionVersion** BNExtensionGetVersions(BNExtension* p, size_t* count);
+	// BINARYNINJACOREAPI void BNFreeExtensionVersionList(BNExtensionVersion** v);
+	// BINARYNINJACOREAPI BNExtensionVersion* BNExtensionGetCurrentVersion(BNExtension* p);
+	// BINARYNINJACOREAPI BNExtensionVersion* BNExtensionGetLatestVersion(/BNExtension* p);
 	BINARYNINJACOREAPI BNExtension* BNNewExtensionReference(BNExtension* p);
 	BINARYNINJACOREAPI void BNFreeExtension(BNExtension* plugin);
 	BINARYNINJACOREAPI const char* BNExtensionGetPath(BNExtension* p);
 	BINARYNINJACOREAPI const char* BNExtensionGetChannelName(BNExtension* p);
 	BINARYNINJACOREAPI bool BNExtensionIsInstalled(BNExtension* p);
 	BINARYNINJACOREAPI bool BNExtensionIsEnabled(BNExtension* p);
-	BINARYNINJACOREAPI BNPluginStatus BNExtensionGetPluginStatus(BNExtension* p);
+	// BINARYNINJACOREAPI BNPluginStatus BNExtensionGetPluginStatus(BNExtension* p);
 	BINARYNINJACOREAPI bool BNExtensionEnable(BNExtension* p);
 	BINARYNINJACOREAPI bool BNExtensionDisable(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionInstall(BNExtension* p, BNExtensionVersion* v);
-	BINARYNINJACOREAPI bool BNExtensionInstallDependencies(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionUninstall(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionUpdate(BNExtension* p, BNExtensionVersion* v);
-	BINARYNINJACOREAPI bool BNExtensionIsBeingDeleted(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionIsBeingUpdated(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionInstall(BNExtension* p, BNExtensionVersion* v);
+	// BINARYNINJACOREAPI bool BNExtensionInstallDependencies(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionUninstall(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionUpdate(BNExtension* p, BNExtensionVersion* v);
+	// BINARYNINJACOREAPI bool BNExtensionIsBeingDeleted(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionIsBeingUpdated(BNExtension* p);
 	BINARYNINJACOREAPI bool BNExtensionIsRunning(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionIsUpdatePending(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionIsDisablePending(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionIsDeletePending(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionIsUpdateAvailable(BNExtension* p);
-	BINARYNINJACOREAPI bool BNExtensionAreDependenciesBeingInstalled(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionIsUpdatePending(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionIsDisablePending(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionIsDeletePending(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionIsUpdateAvailable(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionAreDependenciesBeingInstalled(BNExtension* p);
 
 	// Channel APIs (formerly Repository APIs)
 	BINARYNINJACOREAPI BNExtensionChannel* BNNewChannelReference(BNExtensionChannel* r);
 	BINARYNINJACOREAPI void BNFreeChannel(BNExtensionChannel* r);
-	BINARYNINJACOREAPI char* BNChannelGetUrl(BNExtensionChannel* r);
+	// BINARYNINJACOREAPI char* BNChannelGetUrl(BNExtensionChannel* r);
 	BINARYNINJACOREAPI char* BNChannelGetName(BNExtensionChannel* r);
 	BINARYNINJACOREAPI BNExtension** BNChannelGetExtensions(BNExtensionChannel* r, size_t* count);
 	BINARYNINJACOREAPI void BNFreeChannelExtensionList(BNExtension** r);
-	BINARYNINJACOREAPI BNExtension* BNChannelGetExtensionByPath(BNExtensionChannel* r, const char* extensionPath);
-	BINARYNINJACOREAPI const char* BNChannelGetFullPath(BNExtensionChannel* r);
+	// BINARYNINJACOREAPI BNExtension* BNChannelGetExtensionByPath(BNExtensionChannel* r, const char* extensionPath);
+	// BINARYNINJACOREAPI const char* BNChannelGetFullPath(BNExtensionChannel* r);
 
 	// Extension Manager APIs (formerly Repository Manager APIs)
-	BINARYNINJACOREAPI BNExtensionManager* BNNewExtensionManagerReference(BNExtensionManager* r);
-	BINARYNINJACOREAPI void BNFreeExtensionManager(BNExtensionManager* r);
 	BINARYNINJACOREAPI BNExtensionManager* BNGetExtensionManager(void);
-	BINARYNINJACOREAPI bool BNExtensionManagerCheckForUpdates(BNExtensionManager* r);
-	BINARYNINJACOREAPI bool BNExtensionManagerFetchChannelsAsync(BNExtensionManager* r);
-	BINARYNINJACOREAPI BNExtensionChannel** BNExtensionManagerGetChannels(BNExtensionManager* r, size_t* count);
+	// BINARYNINJACOREAPI bool BNExtensionManagerCheckForUpdates();
+	// BINARYNINJACOREAPI bool BNExtensionManagerFetchChannelsAsync();
+	BINARYNINJACOREAPI BNExtensionChannel** BNExtensionManagerGetChannels(size_t* count);
 	BINARYNINJACOREAPI void BNFreeExtensionManagerChannelsList(BNExtensionChannel** r);
-	BINARYNINJACOREAPI bool BNExtensionManagerAddChannel(
-			BNExtensionManager* r, const char* url, const char* name, bool isUserChannel);
-	BINARYNINJACOREAPI BNExtensionChannel* BNExtensionManagerGetChannelByName(BNExtensionManager* r, const char* name);
-	BINARYNINJACOREAPI BNExtensionChannel* BNExtensionManagerGetDefaultChannel(BNExtensionManager* r);
+	// BINARYNINJACOREAPI bool BNExtensionManagerAddChannel(const char* url, const char* name);
+	// BINARYNINJACOREAPI BNExtensionChannel* BNExtensionManagerGetChannelByName(const char* name);
+
+	BINARYNINJACOREAPI const char* BNExtensionGetPluginType(BNExtension* p);
+	// BINARYNINJACOREAPI bool BNExtensionManagerDiscoverLocalPlugins();
+	// BINARYNINJACOREAPI bool BNExtensionManagerAddCorePlugin(const char* name, const char* path, BNCorePluginInitFunction init, BNPluginLoadOrder order, const char** requiredDeps, size_t requiredDepCount, const char** optionalDeps, size_t optionalDepCount);
 
 	// Components
 

@@ -2,10 +2,9 @@ use crate::rc::{Array, Ref, RefCountable};
 use crate::repository::Channel;
 use crate::string::BnStrCompatible;
 use binaryninjacore_sys::{
-    BNFreeExtensionManager, BNGetExtensionManager,
+    BNGetExtensionManager,
     BNNewExtensionManagerReference, BNExtensionManagerGetChannelByName, BNExtensionManager,
-    BNExtensionManagerAddChannel, BNExtensionManagerCheckForUpdates,
-    BNExtensionManagerGetDefaultChannel, BNExtensionManagerGetChannels,
+    BNExtensionManagerAddChannel, BNExtensionManagerCheckForUpdates, BNExtensionManagerGetChannels,
     BNExtensionManagerFetchChannelsAsync
 };
 use std::ffi::c_char;
@@ -43,7 +42,7 @@ impl ExtensionManager {
     pub fn channels(&self) -> Array<Channel> {
         let mut count = 0;
         let result =
-            unsafe { BNExtensionManagerGetChannels(self.handle.as_ptr(), &mut count) };
+            unsafe { BNExtensionManagerGetChannels(&mut count) };
         assert!(!result.is_null());
         unsafe { Array::new(result, count, ()) }
     }
@@ -88,13 +87,6 @@ impl ExtensionManager {
         };
         NonNull::new(result).map(|raw| unsafe { Channel::from_raw(raw) })
     }
-
-    /// Gets the default [`Channel`]
-    pub fn default_channel(&self) -> Ref<Channel> {
-        let result = unsafe { BNExtensionManagerGetDefaultChannel(self.handle.as_ptr()) };
-        assert!(!result.is_null());
-        unsafe { Channel::ref_from_raw(NonNull::new(result).unwrap()) }
-    }
 }
 
 impl Debug for ExtensionManager {
@@ -110,17 +102,5 @@ impl ToOwned for ExtensionManager {
 
     fn to_owned(&self) -> Self::Owned {
         unsafe { RefCountable::inc_ref(self) }
-    }
-}
-
-unsafe impl RefCountable for ExtensionManager {
-    unsafe fn inc_ref(handle: &Self) -> Ref<Self> {
-        Self::ref_from_raw(
-            NonNull::new(BNNewExtensionManagerReference(handle.handle.as_ptr())).unwrap(),
-        )
-    }
-
-    unsafe fn dec_ref(handle: &Self) {
-        BNFreeExtensionManager(handle.handle.as_ptr())
     }
 }

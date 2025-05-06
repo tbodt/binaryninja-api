@@ -1,5 +1,5 @@
 use crate::rc::{Array, CoreArrayProvider, CoreArrayProviderInner, Guard, Ref, RefCountable};
-use crate::repository::{PluginStatus, PluginType};
+use crate::repository::{PluginStatus};
 use crate::repository::version::ExtensionVersion;
 use crate::string::BnString;
 use crate::VersionInfo;
@@ -96,14 +96,6 @@ impl Extension {
 
     pub fn status(&self) -> PluginStatus {
         unsafe { BNExtensionGetPluginStatus(self.handle.as_ptr()) }
-    }
-
-    /// List of PluginType enumeration objects indicating the extension type(s)
-    pub fn types(&self) -> Array<PluginType> {
-        let mut count = 0;
-        let result = unsafe { BNExtensionGetPluginTypes(self.handle.as_ptr(), &mut count) };
-        assert!(!result.is_null());
-        unsafe { Array::new(result, count, ()) }
     }
 
     /// Enable this extension

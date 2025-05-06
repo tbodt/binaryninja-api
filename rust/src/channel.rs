@@ -15,7 +15,6 @@ use crate::string::{BnStrCompatible, BnString};
 pub use manager::ExtensionManager;
 pub use version::ExtensionVersion;
 
-pub type PluginType = BNPluginType;
 pub type PluginStatus = BNPluginStatus;
 
 #[repr(transparent)]
@@ -115,21 +114,5 @@ unsafe impl CoreArrayProviderInner for Channel {
 
     unsafe fn wrap_raw<'a>(raw: &'a Self::Raw, context: &'a Self::Context) -> Self::Wrapped<'a> {
         Guard::new(Self::from_raw(NonNull::new(*raw).unwrap()), context)
-    }
-}
-
-impl CoreArrayProvider for PluginType {
-    type Raw = BNPluginType;
-    type Context = ();
-    type Wrapped<'a> = Self;
-}
-
-unsafe impl CoreArrayProviderInner for PluginType {
-    unsafe fn free(raw: *mut Self::Raw, _count: usize, _context: &Self::Context) {
-        BNFreePluginTypes(raw)
-    }
-
-    unsafe fn wrap_raw<'a>(raw: &'a Self::Raw, _context: &'a Self::Context) -> Self::Wrapped<'a> {
-        *raw
     }
 }

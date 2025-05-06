@@ -113,7 +113,7 @@ typedef BinaryNinja::Ref<BinaryNinja::TypeLibrary> TypeLibraryRef;
 typedef BinaryNinja::Ref<BinaryNinja::WebsocketClient> WebsocketClientRef;
 typedef BinaryNinja::Ref<BinaryNinja::WebsocketProvider> WebsocketProviderRef;
 typedef BinaryNinja::Ref<BinaryNinja::Workflow> WorkflowRef;
-typedef BinaryNinja::Ref<BinaryNinja::ExtensionVersion> ExtensionVersionRef;
+// typedef BinaryNinja::Ref<BinaryNinja::ExtensionVersion> ExtensionVersionRef;
 typedef BinaryNinja::Ref<BinaryNinja::Extension> ExtensionRef;
 typedef BinaryNinja::Ref<BinaryNinja::ExtensionChannel> ExtensionChannelRef;
 typedef BinaryNinja::Ref<BinaryNinja::ExtensionManager> ExtensionManagerRef;
