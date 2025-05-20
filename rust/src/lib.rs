@@ -89,6 +89,7 @@ pub mod variable;
 pub mod websocket;
 pub mod worker_thread;
 pub mod workflow;
+pub mod llvm;
 
 use crate::file_metadata::FileMetadata;
 use crate::function::Function;
